@@ -1,0 +1,26 @@
+name: test
+on: 
+  push:
+    branch: [ main ]
+  pull_request:
+    branch: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch code
+        uses: actions/checkout@vy
+      
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Run CI
+        run: npm ci
+      
+      - name: Run tests
+        run: npm test
+  
