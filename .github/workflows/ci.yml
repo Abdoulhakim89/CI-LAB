@@ -39,5 +39,5 @@ jobs:
           package-manager-cache: false
       
       - name: Lint the codebase
-        run: npm ci && npm lint
+        run: npm ci && npm run lint
   
